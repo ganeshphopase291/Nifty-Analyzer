@@ -1,0 +1,10 @@
+{
+  "email": {
+    "sender": "dummy@example.com",
+    "password": "dummy_password",
+    "receiver": "receiver@example.com"
+  },
+  "whatsapp": {
+    "phone_number": "1234567890"
+  }
+}

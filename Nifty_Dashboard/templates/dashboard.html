@@ -1,0 +1,47 @@
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nifty Analyzer Dashboard</title>
+  <meta http-equiv="refresh" content="30" /> <!-- Auto-refresh every 30 sec -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Nifty Analyzer Dashboard</h1>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for msg in messages %}
+            <div class="flash">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="outlook-section">
+      <h2>Market Insight</h2>
+      <!-- use <div> with white-space: pre-wrap in CSS to preserve newlines -->
+      <div class="outlook-content">{{ market_outlook }}</div>
+    </section>
+
+    <div class="btn-row">
+      <form method="post" action="/send_email">
+        <button type="submit">📩 Send Email</button>
+      </form>
+
+      <form method="post" action="/send_whatsapp">
+        <button type="submit">💬 Send WhatsApp</button>
+      </form>
+    </div>
+
+    <footer>
+      Updated automatically every 30 seconds • Local demo
+    </footer>
+  </div>
+</body>
+</html>
